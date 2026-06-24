@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Europe 2027 — Final Itinerary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #EFE9DC; --paper-2: #E6DFCF; --paper-3: #D9D0BC;
+  --ink: #1C2B3A; --ink-2: #44525E; --ink-3: #7C8589;
+  --terracotta: #C4622D; --terracotta-light: #EFD9C9;
+  --sage: #6F7F62; --sage-light: #DEE3D5; --line: #C7BEA8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', sans-serif; background: var(--paper); color: var(--ink);
+  min-height: 100vh; font-size: 15px; line-height: 1.6;
+  background-image: radial-gradient(circle at 20% 30%, rgba(196,98,45,0.04) 0%, transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(111,127,98,0.04) 0%, transparent 45%);
+}
+.site-header { background: var(--ink); color: var(--paper); padding: 0 1.5rem; display: flex;
+  align-items: center; justify-content: space-between; height: 60px; position: sticky; top: 0;
+  z-index: 100; border-bottom: 2px solid var(--terracotta); }
+.logo { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 500; font-style: italic;
+  color: var(--paper); display: flex; align-items: baseline; gap: 8px; }
+.logo-mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-style: normal;
+  color: var(--terracotta); letter-spacing: 0.08em; }
+.nav-links { display: flex; gap: 2px; }
+.nav-link { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 500;
+  color: rgba(239,233,220,0.55); padding: 7px 14px; cursor: pointer; transition: all 0.2s;
+  border: none; background: transparent; letter-spacing: 0.04em; text-transform: uppercase;
+  border-bottom: 2px solid transparent; }
+.nav-link:hover { color: var(--paper); }
+.nav-link.active { color: var(--terracotta); border-bottom: 2px solid var(--terracotta); }
+.page { display: none; max-width: 760px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+.page.active { display: block; }
+.hero { padding: 2.5rem 0 1.5rem; border-bottom: 1px solid var(--line); margin-bottom: 1.75rem; }
+.hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--terracotta);
+  letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.6rem; }
+.hero h1 { font-family: 'Fraunces', serif; font-size: 34px; font-weight: 500; line-height: 1.08;
+  margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+.hero p { color: var(--ink-2); font-size: 15px; max-width: 54ch; }
+.stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line);
+  border: 1px solid var(--line); margin-bottom: 2rem; }
+.stat-cell { background: var(--paper); padding: 0.9rem 1rem; }
+.stat-num { font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 500; color: var(--ink); line-height: 1; }
+.stat-label { font-size: 10.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+.route-timeline { position: relative; padding-left: 28px; margin: 2rem 0; }
+.route-line { position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--ink-3) 0, var(--ink-3) 4px, transparent 4px, transparent 8px); }
+.route-stop { position: relative; padding-bottom: 1.4rem; }
+.route-stop:last-child { padding-bottom: 0; }
+.route-dot { position: absolute; left: -28px; top: 3px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--paper); border: 2px solid var(--ink); display: flex; align-items: center;
+  justify-content: center; font-size: 9px; font-family: 'JetBrains Mono', monospace; }
+.route-stop.chill .route-dot { border-color: var(--sage); background: var(--sage-light); }
+.route-stop.new .route-dot { border-color: var(--terracotta); background: var(--terracotta-light); }
+.route-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.route-name { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 500; }
+.route-stop.chill .route-name { color: var(--sage); }
+.route-stop.new .route-name { color: var(--terracotta); }
+.route-dates { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+.route-meta { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; display: flex; gap: 8px; flex-wrap: wrap; }
+.route-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 1px 7px;
+  border-radius: 3px; background: var(--paper-2); color: var(--ink-2); }
+.route-tag.train { background: var(--sage-light); color: #3F4A37; }
+.route-tag.flight { background: var(--terracotta-light); color: #8A4116; }
+.route-tag.chillday { background: var(--sage-light); color: #3F4A37; font-weight: 500; }
+.route-tag.newtag { background: var(--terracotta-light); color: #8A4116; font-weight: 500; }
+.section-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3);
+  text-transform: uppercase; letter-spacing: 0.1em; margin: 2.5rem 0 1rem; display: flex; align-items: center; gap: 10px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.filter-row { display: flex; gap: 6px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.filter-btn { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; padding: 6px 13px;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); cursor: pointer;
+  border-radius: 3px; transition: all 0.15s; }
+.filter-btn:hover { border-color: var(--ink-3); }
+.filter-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.city-card { border: 1px solid var(--line); background: var(--paper); margin-bottom: 10px; border-radius: 3px; overflow: hidden; }
+.city-card.chill { border-color: var(--sage); }
+.city-card.new { border-color: var(--terracotta); }
+.city-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; cursor: pointer; }
+.city-header-left { display: flex; align-items: baseline; gap: 12px; }
+.city-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3); }
+.city-title { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 500; }
+.city-card.chill .city-title { color: var(--sage); }
+.city-card.new .city-title { color: var(--terracotta); }
+.city-nights { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-3); }
+.chev { transition: transform 0.2s; color: var(--ink-3); }
+.chev.open { transform: rotate(180deg); }
+.city-body { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.city-body.open { border-top: 1px solid var(--line); }
+.city-body-inner { padding: 16px; display: none; }
+.city-body.open .city-body-inner { display: block; }
+.city-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.city-info-block h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); margin-bottom: 5px; font-weight: 600; }
+.city-info-block p { font-size: 13.5px; color: var(--ink-2); }
+.city-note { background: var(--paper-2); padding: 10px 12px; border-radius: 3px; font-size: 13px;
+  color: var(--ink-2); margin-top: 10px; border-left: 2px solid var(--terracotta); }
+.city-card.chill .city-note { border-left-color: var(--sage); background: var(--sage-light); }
+.budget-total-card { background: var(--ink); color: var(--paper); padding: 1.75rem; border-radius: 4px;
+  margin-bottom: 1.75rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; }
+.budget-total-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(239,233,220,0.6); margin-bottom: 6px; }
+.budget-total-num { font-family: 'JetBrains Mono', monospace; font-size: 34px; font-weight: 500; }
+.budget-total-cap { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--terracotta); }
+.budget-bar { height: 8px; background: rgba(239,233,220,0.15); border-radius: 4px; overflow: hidden; margin-top: 12px; }
+.budget-bar-fill { height: 100%; background: var(--terracotta); }
+.cat-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.cat-amount { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+table.budget-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 0.5rem; }
+table.budget-table th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--ink-3); padding: 0 6px 8px 0; border-bottom: 1px solid var(--ink-3); font-weight: 600; }
+table.budget-table th:not(:first-child) { text-align: right; }
+table.budget-table td { padding: 7px 6px 7px 0; border-bottom: 1px solid var(--line); }
+table.budget-table td:not(:first-child) { text-align: right; font-family: 'JetBrains Mono', monospace; }
+.mode-pill { font-size: 10px; padding: 1px 6px; border-radius: 3px; font-family: 'Inter', sans-serif; }
+.mode-train { background: var(--sage-light); color: #3F4A37; }
+.mode-flight { background: var(--terracotta-light); color: #8A4116; }
+.mode-bus { background: var(--paper-3); color: var(--ink-2); }
+.mode-ferry { background: var(--paper-3); color: var(--ink-2); }
+.note-box { background: var(--paper-2); border-left: 2px solid var(--terracotta); padding: 12px 14px;
+  font-size: 13px; color: var(--ink-2); margin: 1.25rem 0; border-radius: 0 3px 3px 0; }
+.note-box.chill { border-left-color: var(--sage); background: var(--sage-light); }
+.pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pack-card { border: 1px solid var(--line); padding: 14px 16px; border-radius: 3px; background: var(--paper); }
+.pack-card-title { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 500; margin-bottom: 10px;
+  border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.pack-item { font-size: 13px; color: var(--ink-2); padding: 4px 0; padding-left: 14px; position: relative; }
+.pack-item::before { content: '–'; position: absolute; left: 0; color: var(--ink-3); }
+.audit-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 1rem 0; }
+.audit-table th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--ink-3); padding: 0 8px 8px 0; border-bottom: 1px solid var(--ink-3); font-weight: 600; }
+.audit-table td { padding: 9px 8px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.verdict-clean { color: var(--sage); font-weight: 500; }
+.verdict-change { color: var(--terracotta); font-weight: 500; }
+@media (max-width: 640px) {
+  .stat-strip { grid-template-columns: repeat(2, 1fr); }
+  .city-grid, .pack-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 26px; }
+  .nav-link { padding: 7px 9px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="logo">Europa <span class="logo-mono">20.02&ndash;28.04 / 27</span></div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('overview', this)">Overview</button>
+    <button class="nav-link" onclick="showPage('cities', this)">Cities</button>
+    <button class="nav-link" onclick="showPage('audit', this)">The Audit</button>
+    <button class="nav-link" onclick="showPage('budget', this)">Budget</button>
+    <button class="nav-link" onclick="showPage('packing', this)">Packing</button>
+  </div>
+</div>
+
+<!-- ═══════════ OVERVIEW ═══════════ -->
+<div class="page active" id="page-overview">
+  <div class="hero">
+    <div class="hero-eyebrow">Final build &middot; bucket-list audited, country by country</div>
+    <h1>Nineteen stops.<br>Sixty-three nights.</h1>
+    <p>The Prado, the Alhambra, the freshly-completed Sagrada Fam&iacute;lia, the Louvre, Mont Blanc, the Jungfrau, Neuschwanstein, Pisa, the Acropolis, and Santorini &mdash; the actual headline list for ten countries, not just whatever fit the route. Home Wednesday, April 28.</p>
+  </div>
+
+  <div class="stat-strip">
+    <div class="stat-cell"><div class="stat-num">19</div><div class="stat-label">Stops</div></div>
+    <div class="stat-cell"><div class="stat-num">63</div><div class="stat-label">Nights</div></div>
+    <div class="stat-cell"><div class="stat-num">10</div><div class="stat-label">Countries</div></div>
+    <div class="stat-cell"><div class="stat-num">$10.4k</div><div class="stat-label">Est. cost</div></div>
+  </div>
+
+  <div class="note-box">Two stops changed after a full country-by-country audit against "what is this country actually most famous for": <strong>Seville &rarr; Madrid</strong> (the Prado is Spain's real museum bucket-list answer; the Alhambra still covered via Granada) and <strong>Paris added</strong> (the Louvre had zero presence before). Pisa folds into the existing Florence stop as a half-day &mdash; no extra night needed.</div>
+
+  <div class="section-label">Route</div>
+  <div class="route-timeline">
+    <div class="route-line"></div>
+
+    <div class="route-stop">
+      <div class="route-dot">1</div>
+      <div class="route-row"><div class="route-name">Lisbon</div><div class="route-dates">20&ndash;24 FEB</div></div>
+      <div class="route-meta"><span>4 nights</span><span class="route-tag">Belem, Sintra day trip</span></div>
+    </div>
+
+    <div class="route-stop">
+      <div class="route-dot"></div>
+      <div class="route-row"><div class="route-name">Porto</div><div class="route-dates">24&ndash;27 FEB</div></div>
+      <div class="route-meta"><span>3 nights</span><span class="route-tag train">train &middot; $45</span></div>
+    </div>
+
+    <div class="route-stop new">
+      <div class="route-dot">&#9733;</div>
+      <div class="route-row"><div class="route-name">Madrid</div><div class="route-dates">27 FEB&ndash;3 MAR</div></div>
+      <div class="route-meta"><span>4 nights</span><span class="route-tag flight">flight &middot; $70</span><span class="route-tag newtag">replaces Seville</span><span class="route-tag">Prado, Toledo/Segovia day trip</span></div>
+    </div>
+
+    <div class="route-stop">
+      <div class="route-dot"></div>
+      <div class="route-row"><div class="route-name">Granada</div><div class="route-dates">3&ndash;7 MAR</div></div>
+      <div class="route-meta"><span>4 nights</span><span class="route-tag train">train &middot; $50</span><span class="route-tag">Alhambra + Caminito del Rey day</span></div>
+    </div>
+
+    <div class="route-stop">
+      <div class="route-dot"></div>
+      <div class="route-row"><div class="route-name">Barcelona</div><div class="route-dates">7&ndash;11 MAR</div></div>
+      <div class="route-meta"><span>4 nights</span><span class="route-tag train">train &middot; $65</span><span class="route-tag">Sagrada Fam&iacute;lia &mdash; just completed</span></div>
+    </div>
+
+    <div class="route-stop new">
+      <div class="route-dot">&#9733;</div>
+      <div class="route-row"><div class="route-name">Paris</div><div class="route-dates">11&ndash;13 MAR</div></div>
+      <div class="route-meta"><span>2 nights</span><span class="route-tag train">train &middot; $80</span><span class="route-tag newtag">new stop</span><span class="route-tag">Louvre, Eiffel Tower, Notre-Dame</span></div>
+    </div>
+
+    <div class="route-stop">
+      <div class="route-dot"></div>
+      <div class="route-row"><div class="route-name">Chamonix</div><div class="route-dates">13&ndash;15 MAR</div></div>
+      <div class="route-meta"><span>2 nights</span><span class="route-tag train">train &middot; $90</span><span class="route-tag">Aiguille du Midi</span></div>
+    </div>
+
+    <div class="route-stop">
+      <div class="route-dot"></div>
+      <div class="route-row"><div class="route-name">Interlaken / Lauterbrunnen</div><div class="route-dates">15&ndash;20 MAR</div></div>
+      <div class="route-meta"><span>5 nights</span><span class="route-tag train">train/bus &middot; $60</span><span class="route-tag">Jungfraujoch</span></div>
+    </div>
+
+    <div class="route-stop chill">
+      <div class="route-dot">&#9650;</div>
+      <div class="route-row"><div class="route-name">Lucerne</div><div class="route-dates">20&ndash;22 MAR</div></div>
+      <div class="route-meta"><span>2 nights</span><span class="route-tag train">train &middot; $35</span><span class="route-tag chillday">soft landing</span></div>
+    </div>
+
+    <div class="route-stop chill">
+      <div class="route-dot">&#9650;</div>
+      <div class="route-row"><div class="route-name">Munich</div><div class="route-dates">22&ndash;27 MAR</div></div>
+      <div class="route-meta"><span>5 nights</span><span class="route-tag train">train &middot; $60</span><span class="route-tag">Neuschwanstein</span><span class="route-tag chillday">1 free day</span></div>
+    </div>
+
+    <div class="route-stop">
+      <div class="route-dot"></div>
+      <div class="route-row"><div class="route-name">Berlin</div><div class="route-dates">27&ndash;30 MAR</div></div>
+      <div class="route-meta"><span>3 nights</span><span class="route-tag train">train &middot; $50</span></div>
+    </div>
+
+    <div class="route-stop">
+      <div class="route-dot"></div>
+      <div class="route-row"><div class="route-name">Prague</div><div class="route-dates">30 MAR&ndash;3 APR</div></div>
+      <div class="route-meta"><span>4 nights</span><span class="route-tag train">train &middot; $25</span><span class="route-tag">Drunken Monkey, booked</span></div>
+    </div>
+
+    <div class="route-stop">
+      <div class="route-dot"></div>
+      <div class="route-row"><div class="route-name">Vienna</div><div class="route-dates">3&ndash;6 APR</div></div>
+      <div class="route-meta"><span>3 nights</span><span class="route-tag train">train &middot; $20</span></div>
+    </div>
+
+    <div class="route-stop">
+      <div class="route-dot"></div>
+      <div class="route-row"><div class="route-name">Venice</div><div class="route-dates">6&ndash;9 APR</div></div>
+      <div class="route-meta"><span>3 nights</span><span class="route-tag train">direct train &middot; $35</span></div>
+    </div>
+
+    <div class="route-stop">
+      <div class="route-dot"></div>
+      <div class="route-row"><div class="route-name">Rome</div><div class="route-dates">9&ndash;13 APR</div></div>
+      <div class="route-meta"><span>4 nights</span><span class="route-tag train">train &middot; $45</span></div>
+    </div>
+
+    <div class="route-stop chill">
+      <div class="route-dot">&#9650;</div>
+      <div class="route-row"><div class="route-name">Sorrento</div><div class="route-dates">13&ndash;15 APR</div></div>
+      <div class="route-meta"><span>2 nights</span><span class="route-tag train">train &middot; $35</span><span class="route-tag">Amalfi boat day</span><span class="route-tag chillday">1 beach day</span></div>
+    </div>
+
+    <div class="route-stop new">
+      <div class="route-dot">&#9733;</div>
+      <div class="route-row"><div class="route-name">Florence</div><div class="route-dates">15&ndash;18 APR</div></div>
+      <div class="route-meta"><span>3 nights</span><span class="route-tag train">train+bus &middot; $70</span><span class="route-tag newtag">+Pisa half-day</span></div>
+    </div>
+
+    <div class="route-stop">
+      <div class="route-dot"></div>
+      <div class="route-row"><div class="route-name">Athens</div><div class="route-dates">18&ndash;22 APR</div></div>
+      <div class="route-meta"><span>4 nights</span><span class="route-tag flight">flight &middot; $140</span></div>
+    </div>
+
+    <div class="route-stop">
+      <div class="route-dot">19</div>
+      <div class="route-row"><div class="route-name">Santorini</div><div class="route-dates">22&ndash;24 APR</div></div>
+      <div class="route-meta"><span>2 nights</span><span class="route-tag flight">ferry RT &middot; $90</span><span class="route-tag">caldera, sunset</span></div>
+    </div>
+  </div>
+
+  <div class="note-box">Last full day abroad: April 23. Fly home via Athens, landing Wednesday April 28 &mdash; 4 days of real buffer built into the back end.</div>
+</div>
+
+<!-- ═══════════ CITIES ═══════════ -->
+<div class="page" id="page-cities">
+  <div class="hero" style="padding-top:2rem;">
+    <div class="hero-eyebrow">Per-stop detail</div>
+    <h1 style="font-size:28px;">City by city.</h1>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterCities('all', this)">All 19</button>
+    <button class="filter-btn" onclick="filterCities('iberia', this)">Iberia</button>
+    <button class="filter-btn" onclick="filterCities('alps', this)">France &amp; Alps</button>
+    <button class="filter-btn" onclick="filterCities('central', this)">Central Europe</button>
+    <button class="filter-btn" onclick="filterCities('italy', this)">Italy &amp; Greece</button>
+    <button class="filter-btn" onclick="filterCities('new', this)">Newly added</button>
+  </div>
+
+  <div id="city-list">
+
+    <div class="city-card" data-region="iberia">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">01</span><span class="city-title">Lisbon</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">4N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Hostel, private room, Alfama or Bairro Alto.</p></div>
+          <div class="city-info-block"><h4>The list</h4><p>Belem Tower, Jer&oacute;nimos Monastery, a day trip to Sintra for Pena Palace.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="city-card" data-region="iberia">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">02</span><span class="city-title">Porto</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">3N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Airbnb, riverside near Ribeira.</p></div>
+          <div class="city-info-block"><h4>Note</h4><p>Port wine cellars, Livraria Lello, Douro Valley. Fly to Madrid &mdash; no good train exists on this leg.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="city-card new" data-region="iberia" data-new="1">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">03</span><span class="city-title">Madrid</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">4N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Airbnb near Centro or Retiro.</p></div>
+          <div class="city-info-block"><h4>Why this replaces Seville</h4><p>The Prado &mdash; Vel&aacute;zquez's Las Meninas, Goya's Black Paintings, Bosch's Garden of Earthly Delights &mdash; is Spain's actual world-class museum, in the same tier as the Louvre. Seville's Alc&aacute;zar is excellent but redundant once the Alhambra is already on the route.</p></div>
+        </div>
+        <div class="city-note">Bonus: Toledo and Segovia are both under 75 minutes away by train &mdash; easy half-day adds if energy allows.</div>
+      </div></div>
+    </div>
+
+    <div class="city-card" data-region="iberia">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">04</span><span class="city-title">Granada</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">4N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Airbnb in the Albaic&iacute;n.</p></div>
+          <div class="city-info-block"><h4>The Alhambra</h4><p>Spain's single most spectacular site &mdash; "the only well-preserved palace from the medieval Islamic world." Plus a guided day trip to Caminito del Rey, just as accessible from here as it ever was from Seville.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="city-card" data-region="iberia">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">05</span><span class="city-title">Barcelona</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">4N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Hostel, private room.</p></div>
+          <div class="city-info-block"><h4>The list</h4><p>Sagrada Fam&iacute;lia &mdash; its central tower was completed in February 2026, making it the world's tallest church right as you visit &mdash; plus Park G&uuml;ell and the Gothic Quarter.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="city-card new" data-region="alps" data-new="1">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">06</span><span class="city-title">Paris</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">2N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Hostel, private room, central arrondissement.</p></div>
+          <div class="city-info-block"><h4>Why it's here</h4><p>The Louvre (Mona Lisa, Venus de Milo) had zero presence on the original route. Two days is genuinely enough for the headline list &mdash; Louvre, Eiffel Tower, Notre-Dame &mdash; with Versailles the one thing that gets squeezed out.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="city-card" data-region="alps">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">07</span><span class="city-title">Chamonix</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">2N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Guesthouse in town.</p></div>
+          <div class="city-info-block"><h4>Bucket list: Aiguille du Midi</h4><p>Cable car to 3,842m, 360&deg; view of Mont Blanc and the Alps. Confirmed open year-round. Core experience is a half-day, leaving a second day for an extra hike if weather holds.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="city-card" data-region="alps">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">08</span><span class="city-title">Interlaken / Lauterbrunnen</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">5N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Hostel or guesthouse in the Lauterbrunnen valley.</p></div>
+          <div class="city-info-block"><h4>Bucket list: Jungfraujoch</h4><p>"Top of Europe," year-round by cogwheel train. The Eiger/M&ouml;nch/Jungfrau trio is the actual heart of Switzerland's mountain bucket list. Matterhorn/Zermatt deliberately skipped &mdash; covered well enough here.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="city-card chill" data-region="alps" data-chill="1">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">09</span><span class="city-title">Lucerne</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">2N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Hotel near the old town.</p></div>
+          <div class="city-info-block"><h4>Why it's here</h4><p>The trip's soft landing between the Alps push and the city marathon. Chapel Bridge, a slow lunch, optional Rigi day.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="city-card chill" data-region="central" data-chill="1">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">10</span><span class="city-title">Munich</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">5N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Hotel near Marienplatz.</p></div>
+          <div class="city-info-block"><h4>Bucket list: Neuschwanstein</h4><p>Germany's most-visited attraction, the inspiration for Disney's castle. 2hrs each way by train.</p></div>
+        </div>
+        <div class="city-note">5th night is the deliberate free day &mdash; English Garden, Eisbach surfers, Viktualienmarkt. Cheap and walkable, unlike the Alps stops.</div>
+      </div></div>
+    </div>
+
+    <div class="city-card" data-region="central">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">11</span><span class="city-title">Berlin</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">3N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Hostel, private room.</p></div>
+          <div class="city-info-block"><h4>The list</h4><p>Brandenburg Gate, the Wall, Museum Island. Fully walkable in 3 days.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="city-card" data-region="central">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">12</span><span class="city-title">Prague</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">4N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Drunken Monkey Hostel &mdash; already booked.</p></div>
+          <div class="city-info-block"><h4>The list</h4><p>Charles Bridge and Prague Castle, both genuinely bucket-list regardless of the nightlife.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="city-card" data-region="central">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">13</span><span class="city-title">Vienna</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">3N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Mid-range hotel, central.</p></div>
+          <div class="city-info-block"><h4>The list</h4><p>Sch&ouml;nbrunn and Belvedere &mdash; home to Klimt's The Kiss.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="city-card" data-region="italy">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">14</span><span class="city-title">Venice</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">3N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Hotel, book early.</p></div>
+          <div class="city-info-block"><h4>Note</h4><p>Compact city, 3 nights is right. Direct train from Vienna.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="city-card" data-region="italy">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">15</span><span class="city-title">Rome</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">4N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Airbnb with a real neighborhood base.</p></div>
+          <div class="city-info-block"><h4>The list</h4><p>Colosseum, Forum, Vatican &mdash; unmissable, kept at full strength.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="city-card chill" data-region="italy" data-chill="1">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">16</span><span class="city-title">Sorrento</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">2N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Airbnb near Piazza Tasso.</p></div>
+          <div class="city-info-block"><h4>The boat day</h4><p>Shared group day-sail past Positano, the Amalfi cliffs, and Capri.</p></div>
+        </div>
+        <div class="city-note">No-agenda day: a beach club right in town. No extra travel needed.</div>
+      </div></div>
+    </div>
+
+    <div class="city-card new" data-region="italy" data-new="1">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">17</span><span class="city-title">Florence</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">3N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Airbnb, walkable Renaissance core.</p></div>
+          <div class="city-info-block"><h4>The list + Pisa</h4><p>Uffizi, Duomo, Accademia &mdash; plus a half-day trip to Pisa, ~1hr direct train each way, ~$10&ndash;12. The Leaning Tower is arguably Italy's single most recognizable image and had zero presence before.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="city-card" data-region="italy">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">18</span><span class="city-title">Athens</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">4N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Hostel, private room.</p></div>
+          <div class="city-info-block"><h4>The list</h4><p>The Acropolis and Parthenon &mdash; Greece's single most iconic monument.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="city-card" data-region="italy">
+      <div class="city-header" onclick="toggleCity(this)">
+        <div class="city-header-left"><span class="city-num">19</span><span class="city-title">Santorini</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span class="city-nights">2N</span><span class="chev">&#9660;</span></div>
+      </div>
+      <div class="city-body"><div class="city-body-inner">
+        <div class="city-grid">
+          <div class="city-info-block"><h4>Stay</h4><p>Studio/guesthouse without a caldera view.</p></div>
+          <div class="city-info-block"><h4>What this is</h4><p>A pure photo/relax stop. Caldera views, the Fira&ndash;Oia walk, Oia sunset. Two nights is right.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ AUDIT ═══════════ -->
+<div class="page" id="page-audit">
+  <div class="hero" style="padding-top:2rem;">
+    <div class="hero-eyebrow">What changed, and why</div>
+    <h1 style="font-size:28px;">The full audit.</h1>
+    <p>Every country on the route, checked against "what is this place actually most famous for" &mdash; not just what fit the path.</p>
+  </div>
+
+  <table class="audit-table">
+    <thead><tr><th>Country</th><th>Verdict</th><th>Reasoning</th></tr></thead>
+    <tbody>
+      <tr><td>Portugal</td><td class="verdict-clean">Clean</td><td>Bel&eacute;m Tower, Sintra already covered in Lisbon.</td></tr>
+      <tr><td>Spain</td><td class="verdict-change">Changed</td><td>Seville &rarr; Madrid. The Prado is Spain's real museum bucket-list answer; Alc&aacute;zar was redundant with the Alhambra already on the route via Granada.</td></tr>
+      <tr><td>France</td><td class="verdict-change">Changed</td><td>Paris added (2N). The Louvre had zero presence &mdash; a real gap for a country famous largely for exactly this.</td></tr>
+      <tr><td>Switzerland</td><td class="verdict-clean">Clean (by choice)</td><td>Matterhorn/Zermatt isn't a feasible day trip from anywhere on route &mdash; doing it right needs its own 2N stop. Decided Jungfraujoch/Eiger/M&ouml;nch already covers the bar well enough.</td></tr>
+      <tr><td>Germany</td><td class="verdict-clean">Clean</td><td>Neuschwanstein + Brandenburg Gate cover Germany's two most recognizable images.</td></tr>
+      <tr><td>Czech Republic</td><td class="verdict-clean">Clean</td><td>Charles Bridge + Prague Castle already covered.</td></tr>
+      <tr><td>Austria</td><td class="verdict-clean">Clean</td><td>Sch&ouml;nbrunn + Belvedere (Klimt's The Kiss) already covered.</td></tr>
+      <tr><td>Italy</td><td class="verdict-change">Small fix</td><td>Pisa added as a half-day from Florence &mdash; cheap, easy, no schedule impact. Arguably Italy's single most recognizable image.</td></tr>
+      <tr><td>Greece</td><td class="verdict-clean">Clean</td><td>Acropolis + Santorini already covered.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note-box">Net effect on the trip: same 63 nights, same April 28 return, same 4-day buffer. Budget moved from $10,212 to $10,352 &mdash; a $140 net cost for genuinely closing two real gaps.</div>
+</div>
+
+<!-- ═══════════ BUDGET ═══════════ -->
+<div class="page" id="page-budget">
+  <div class="hero" style="padding-top:2rem;">
+    <div class="hero-eyebrow">Real fares &amp; rates, no rail pass</div>
+    <h1 style="font-size:28px;">The ledger.</h1>
+  </div>
+
+  <div class="budget-total-card">
+    <div><div class="budget-total-label">Total estimate</div><div class="budget-total-num">$10,352</div></div>
+    <div style="text-align:right;"><div class="budget-total-label">Cap</div><div class="budget-total-cap">$12,000</div></div>
+  </div>
+  <div class="budget-bar"><div class="budget-bar-fill" style="width:86.3%"></div></div>
+  <p style="font-size:12px;color:var(--ink-3);margin-top:6px;">$1,648 under cap &middot; $164/day average across 63 nights</p>
+
+  <div class="section-label">By category</div>
+  <div class="cat-row"><div class="cat-label">Accommodation &middot; 63 nights</div><div class="cat-amount">$3,659</div></div>
+  <div class="cat-row"><div class="cat-label">Food &amp; drink</div><div class="cat-amount">$2,388</div></div>
+  <div class="cat-row"><div class="cat-label">International flights &middot; OKC round trip</div><div class="cat-amount">$1,000</div></div>
+  <div class="cat-row"><div class="cat-label">Intra-trip transport &middot; 18 legs</div><div class="cat-amount">$1,065</div></div>
+  <div class="cat-row"><div class="cat-label">Misc &middot; SIM, laundry, base activities</div><div class="cat-amount">$1,200</div></div>
+  <div class="cat-row"><div class="cat-label">Nightlife (reduced)</div><div class="cat-amount">$350</div></div>
+  <div class="cat-row"><div class="cat-label">Caminito del Rey</div><div class="cat-amount">$100</div></div>
+  <div class="cat-row"><div class="cat-label">Neuschwanstein day trip</div><div class="cat-amount">$75</div></div>
+  <div class="cat-row"><div class="cat-label">Aiguille du Midi</div><div class="cat-amount">$80</div></div>
+  <div class="cat-row"><div class="cat-label">Jungfraujoch</div><div class="cat-amount">$150</div></div>
+  <div class="cat-row"><div class="cat-label">Lucerne / Rigi excursion</div><div class="cat-amount">$50</div></div>
+  <div class="cat-row"><div class="cat-label">Amalfi boat day</div><div class="cat-amount">$150</div></div>
+  <div class="cat-row"><div class="cat-label">Pisa day trip</div><div class="cat-amount">$25</div></div>
+  <div class="cat-row"><div class="cat-label">Santorini extras</div><div class="cat-amount">$60</div></div>
+  <div class="cat-row" style="border-bottom:2px solid var(--ink);font-weight:600;"><div class="cat-label">Total</div><div class="cat-amount">$10,352</div></div>
+
+  <div class="section-label">Accommodation, city by city</div>
+  <table class="budget-table">
+    <thead><tr><th>City</th><th>N</th><th>Type</th><th>$/nt</th><th>$/day food</th></tr></thead>
+    <tbody>
+      <tr><td>Lisbon</td><td>4</td><td>Hostel, private rm</td><td>$50</td><td>$30</td></tr>
+      <tr><td>Porto</td><td>3</td><td>Airbnb</td><td>$45</td><td>$28</td></tr>
+      <tr><td>Madrid</td><td>4</td><td>Airbnb</td><td>$55</td><td>$35</td></tr>
+      <tr><td>Granada</td><td>4</td><td>Airbnb</td><td>$42</td><td>$28</td></tr>
+      <tr><td>Barcelona</td><td>4</td><td>Hostel, private rm</td><td>$45</td><td>$38</td></tr>
+      <tr><td>Paris</td><td>2</td><td>Hostel, private rm</td><td>$75</td><td>$45</td></tr>
+      <tr><td>Chamonix</td><td>2</td><td>Guesthouse</td><td>$80</td><td>$50</td></tr>
+      <tr><td>Interlaken/Lauterbrunnen</td><td>5</td><td>Hostel/guesthouse</td><td>$75</td><td>$50</td></tr>
+      <tr><td>Lucerne</td><td>2</td><td>Hotel</td><td>$90</td><td>$55</td></tr>
+      <tr><td>Munich</td><td>5</td><td>Hotel</td><td>$70</td><td>$40</td></tr>
+      <tr><td>Berlin</td><td>3</td><td>Hostel, private rm</td><td>$45</td><td>$35</td></tr>
+      <tr><td>Prague</td><td>4</td><td>Hostel, booked</td><td>$22</td><td>$22</td></tr>
+      <tr><td>Vienna</td><td>3</td><td>Hotel</td><td>$70</td><td>$40</td></tr>
+      <tr><td>Venice</td><td>3</td><td>Hotel</td><td>$90</td><td>$45</td></tr>
+      <tr><td>Rome</td><td>4</td><td>Airbnb</td><td>$60</td><td>$42</td></tr>
+      <tr><td>Sorrento</td><td>2</td><td>Airbnb</td><td>$75</td><td>$45</td></tr>
+      <tr><td>Florence</td><td>3</td><td>Airbnb</td><td>$60</td><td>$40</td></tr>
+      <tr><td>Athens</td><td>4</td><td>Hostel, private rm</td><td>$42</td><td>$32</td></tr>
+      <tr><td>Santorini</td><td>2</td><td>Studio, non-view</td><td>$50</td><td>$38</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-label">Transport, all 18 legs</div>
+  <table class="budget-table">
+    <thead><tr><th>Route</th><th>Mode</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><td>Lisbon &rarr; Porto</td><td><span class="mode-pill mode-train">train</span></td><td>$45</td></tr>
+      <tr><td>Porto &rarr; Madrid</td><td><span class="mode-pill mode-flight">flight</span></td><td>$70</td></tr>
+      <tr><td>Madrid &rarr; Granada</td><td><span class="mode-pill mode-train">train</span></td><td>$50</td></tr>
+      <tr><td>Granada &rarr; Barcelona</td><td><span class="mode-pill mode-train">train</span></td><td>$65</td></tr>
+      <tr><td>Barcelona &rarr; Paris</td><td><span class="mode-pill mode-train">train</span></td><td>$80</td></tr>
+      <tr><td>Paris &rarr; Chamonix</td><td><span class="mode-pill mode-train">train</span></td><td>$90</td></tr>
+      <tr><td>Chamonix &rarr; Interlaken</td><td><span class="mode-pill mode-train">train/bus</span></td><td>$60</td></tr>
+      <tr><td>Interlaken &rarr; Lucerne</td><td><span class="mode-pill mode-train">train</span></td><td>$35</td></tr>
+      <tr><td>Lucerne &rarr; Munich</td><td><span class="mode-pill mode-train">train</span></td><td>$60</td></tr>
+      <tr><td>Munich &rarr; Berlin</td><td><span class="mode-pill mode-train">train</span></td><td>$50</td></tr>
+      <tr><td>Berlin &rarr; Prague</td><td><span class="mode-pill mode-train">train</span></td><td>$25</td></tr>
+      <tr><td>Prague &rarr; Vienna</td><td><span class="mode-pill mode-train">train</span></td><td>$20</td></tr>
+      <tr><td>Vienna &rarr; Venice</td><td><span class="mode-pill mode-train">direct train</span></td><td>$35</td></tr>
+      <tr><td>Venice &rarr; Rome</td><td><span class="mode-pill mode-train">train</span></td><td>$45</td></tr>
+      <tr><td>Rome &rarr; Sorrento</td><td><span class="mode-pill mode-train">train</span></td><td>$35</td></tr>
+      <tr><td>Sorrento &rarr; Florence</td><td><span class="mode-pill mode-train">train+bus</span></td><td>$70</td></tr>
+      <tr><td>Florence &rarr; Athens</td><td><span class="mode-pill mode-flight">flight</span></td><td>$140</td></tr>
+      <tr><td>Athens &rarr; Santorini</td><td><span class="mode-pill mode-ferry">ferry RT</span></td><td>$90</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════ PACKING ═══════════ -->
+<div class="page" id="page-packing">
+  <div class="hero" style="padding-top:2rem;">
+    <div class="hero-eyebrow">Late winter to spring, sea level to 3,842m</div>
+    <h1 style="font-size:28px;">What to bring.</h1>
+  </div>
+
+  <div class="section-label">Clothing</div>
+  <div class="pack-grid">
+    <div class="pack-card">
+      <div class="pack-card-title">Layering</div>
+      <div class="pack-item">Packable down or synthetic jacket &mdash; Chamonix, Jungfrau, Rigi/Lucerne</div>
+      <div class="pack-item">2&ndash;3 long-sleeve base layers</div>
+      <div class="pack-item">Light rain shell</div>
+      <div class="pack-item">Swimsuit &mdash; Sorrento, Santorini</div>
+    </div>
+    <div class="pack-card">
+      <div class="pack-card-title">Footwear</div>
+      <div class="pack-item">One pair trail-capable everyday walker</div>
+      <div class="pack-item">One presentable pair for Prague/Paris nights out</div>
+    </div>
+    <div class="pack-card">
+      <div class="pack-card-title">Documents</div>
+      <div class="pack-item">Passport, valid 6+ months past return</div>
+      <div class="pack-item">ETIAS authorization &mdash; check status closer to departure</div>
+      <div class="pack-item">Digital copies of everything, cloud-stored</div>
+      <div class="pack-item">Travel insurance covering 63+ days, including high-altitude activity</div>
+    </div>
+    <div class="pack-card">
+      <div class="pack-card-title">Health &amp; misc</div>
+      <div class="pack-item">Basic first aid &mdash; blister care for the daily walking volume</div>
+      <div class="pack-item">Altitude: Jungfraujoch and Aiguille du Midi sit above 3,400m</div>
+      <div class="pack-item">SIM or eSIM plan covering multiple EU countries</div>
+      <div class="pack-item">Universal adapter &mdash; standard EU two-pin throughout</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleCity(header) {
+  const body = header.nextElementSibling;
+  const chev = header.querySelector('.chev');
+  const open = body.classList.toggle('open');
+  chev.classList.toggle('open', open);
+}
+function filterCities(region, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.city-card').forEach(card => {
+    if (region === 'all') { card.style.display = 'block'; return; }
+    if (region === 'new') { card.style.display = card.dataset.new ? 'block' : 'none'; return; }
+    card.style.display = card.dataset.region === region ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>
